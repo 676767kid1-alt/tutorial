@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+    <body>
+        <h1>right-click an empty spot and click inspect and go to console to type alert('hello');</h1>
+
+        <script>
+            // 1. Override the global alert function
+            window.alert = function (message) {
+                // Check if the message is exactly 'hello'
+                if (message === 'hello') {
+                    // 2. Create a new text element
+                    const successMessage = document.createElement('h1');
+                    successMessage.textContent = 'Great';
+    
+                    // 3. Style it slightly so it stands out
+                    successMessage.style.color = 'green';
+                    successMessage.style.fontFamily = 'sans-serif';
+    
+                    // 4. Inject it directly into the webpage
+                    document.body.appendChild(successMessage);
+    
+                    // Log to console for verification
+                    console.log('Successfully intercepted: Page says Great!');
+                }
+            };
+        </script>
+    </body>
+</html>
